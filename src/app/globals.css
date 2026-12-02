@@ -204,3 +204,73 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ------------------------------------------------------------------------ */
+/* 5. Shared animation and pattern classes                                  */
+/* ------------------------------------------------------------------------ */
+
+/*
+ * Character reveal (CSS only, no JavaScript). Each character fades and rises
+ * into place with a small stagger. On mobile the stagger is removed (all
+ * characters move together); under reduced motion there is no animation.
+ * Text is never hidden when the animation does not run.
+ */
+:root {
+  --char-stagger: 0ms;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --char-stagger: 28ms;
+  }
+}
+
+@keyframes char-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(0.3em);
+  }
+}
+
+/* Scroll indicator: a short marker travels down a line, twice, then rests. */
+@keyframes scroll-indicator {
+  0% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(300%);
+  }
+}
+
+@layer components {
+  .char-reveal-char {
+    display: inline-block;
+    animation: char-reveal 700ms var(--ease-out-quart) both;
+    animation-delay: calc(var(--char-index, 0) * var(--char-stagger));
+  }
+
+  .scroll-indicator-marker {
+    animation: scroll-indicator 2.4s var(--ease-out-quart) 1.2s 2 both;
+  }
+
+  /* Technical grid pattern for placeholders and empty visual frames */
+  .placeholder-grid {
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .char-reveal-char,
+  .scroll-indicator-marker {
+    animation: none;
+  }
+}

@@ -1,11 +1,14 @@
+import { cacheLife } from "next/cache";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import { getSiteProfile, getSocialLinks } from "@/services/site";
 
 // The year is read inside a cached function so the footer can still be
-// prerendered with Cache Components enabled.
+// prerendered with Cache Components enabled. The "days" profile refreshes it
+// once a day, instead of the default 15 minutes.
 async function getCopyrightYear() {
   "use cache";
+  cacheLife("days");
   return new Date().getFullYear();
 }
 

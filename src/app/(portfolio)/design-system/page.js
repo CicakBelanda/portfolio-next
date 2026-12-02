@@ -39,7 +39,7 @@ export default function DesignSystemPage() {
   }
 
   return (
-    <main id="main-content" className="flex-1">
+    <main id="main-content" className="flex-1 pt-16">
       <Section labelledBy="ds-colors">
         <Container className="flex flex-col gap-10">
           <SectionHeading

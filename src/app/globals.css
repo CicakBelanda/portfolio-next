@@ -142,6 +142,8 @@
   html {
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
+    /* Keeps anchored sections and focused elements clear of the fixed navbar */
+    scroll-padding-top: 6rem;
   }
 
   body {
@@ -179,11 +181,6 @@
   :focus-visible {
     outline: 2px solid var(--tertiary);
     outline-offset: 3px;
-  }
-
-  /* Anchored sections and headings leave room for the floating navbar */
-  [id] {
-    scroll-margin-top: 6rem;
   }
 }
 

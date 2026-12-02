@@ -331,10 +331,49 @@
   transition-timing-function: var(--ease-out-quart);
 }
 
+/*
+ * Project detail entrance (the "dramatic" project transition): blocks rise in
+ * sequence and a Tertiary rule wipes across. No stagger on mobile.
+ */
+:root {
+  --enter-stagger: 0ms;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --enter-stagger: 110ms;
+  }
+}
+
+@keyframes detail-enter {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+
+@keyframes detail-wipe {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.detail-enter {
+  animation: detail-enter 700ms var(--ease-out-quart) both;
+  animation-delay: calc(var(--enter-index, 0) * var(--enter-stagger));
+}
+
+.detail-wipe {
+  transform-origin: left;
+  animation: detail-wipe 900ms var(--ease-out-quart) 150ms both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .char-reveal-char,
   .scroll-indicator-marker,
-  .card-enter {
+  .card-enter,
+  .detail-enter,
+  .detail-wipe {
     animation: none;
   }
 

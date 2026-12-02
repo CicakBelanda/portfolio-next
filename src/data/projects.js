@@ -16,6 +16,25 @@
  * @property {number}   order        Sort order, ascending.
  * @property {boolean}  isPlaceholder  true while any content is draft or
  *                                     incomplete; excluded from production.
+ * @property {ProjectDetails} [details]  Optional detail-page content
+ *                                     (Phase 6). Every field is optional;
+ *                                     missing content is never invented.
+ *
+ * @typedef {Object} ProjectDetails
+ * @property {string}   [context]        Where the work was done.
+ * @property {string}   [overview]
+ * @property {string}   [problem]
+ * @property {string[]} [objectives]
+ * @property {string}   [role]
+ * @property {string[]} [contributions]
+ * @property {string[]} [implementation] Paragraphs on technical
+ *                                       implementation and architecture.
+ * @property {string[]} [features]
+ * @property {{challenge: string, solution: string}[]} [challenges]
+ * @property {{src: string, alt: string, caption: string}[]} [screenshots]
+ * @property {{github?: string, demo?: string, appStore?: string}} [links]
+ *                                       Real URLs only; missing links are
+ *                                       hidden.
  *
  * Source for the entries below: the owner's resume (Apple Developer Academy
  * @BINUS experience). Facts, model names, and figures come only from the
@@ -36,6 +55,13 @@ export const projects = [
     status: "published",
     order: 1,
     isPlaceholder: true,
+    details: {
+      context: "Apple Developer Academy @BINUS",
+      role: "Architected the computer vision pipeline.",
+      implementation: [
+        "The computer vision pipeline integrates three models: FastViT, Depth Anything V2, and DETR ResNet-50 Segmentation. Together they analyze visual scenes so the app can recommend optimal photography settings.",
+      ],
+    },
   },
   {
     id: "mold-risk-assessment",
@@ -49,6 +75,18 @@ export const projects = [
     status: "published",
     order: 2,
     isPlaceholder: true,
+    details: {
+      context: "Apple Developer Academy @BINUS",
+      objectives: ["Support indoor mold-risk prevention."],
+      contributions: [
+        "Developed a Random Forest classification model for mold-growth risk assessment.",
+        "Developed a YOLO-based mold area detection model integrated with LiDAR.",
+      ],
+      implementation: [
+        "Risk assessment uses a Random Forest classification model trained on 2,400+ synthetic samples, reaching 93% accuracy.",
+        "Mold areas are detected with a YOLO-based model integrated with LiDAR and trained on 500+ mold samples.",
+      ],
+    },
   },
   {
     id: "guitar-chord-learning",
@@ -62,5 +100,12 @@ export const projects = [
     status: "published",
     order: 3,
     isPlaceholder: true,
+    details: {
+      context: "Apple Developer Academy @BINUS",
+      contributions: ["Built a hand-pose classification model for the application."],
+      implementation: [
+        "The hand-pose classification model recognizes 7+ guitar chords and was trained on a dataset of 1,000+ hand-pose samples.",
+      ],
+    },
   },
 ];

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRef } from "react";
 import Card from "@/components/ui/Card";
 import MediaPlaceholder from "@/components/ui/MediaPlaceholder";
@@ -11,13 +12,14 @@ import useMagnetic from "@/hooks/useMagnetic";
  * Project card for the gallery (PRD Sections 4.4 and 5.6).
  * Hover: subtle magnetic drift (desktop only), brighter border and surface,
  * and a Tertiary accent line drawing across the top edge.
- * Links to the project detail page are added in Phase 6.
+ * The title links to the detail page; the link's hit area stretches over the
+ * whole card, and the card shows the focus ring while the link has focus.
  */
 export default function ProjectCard({ project, headingLevel: Heading = "h3" }) {
   const cardRef = useRef(null);
   useMagnetic(cardRef, { strength: 4 });
 
-  const { title, summary, categoryNames, technologies, thumbnail } = project;
+  const { title, summary, categoryNames, technologies, thumbnail, href } = project;
 
   return (
     <Card
@@ -25,7 +27,7 @@ export default function ProjectCard({ project, headingLevel: Heading = "h3" }) {
       as="article"
       interactive
       padded={false}
-      className="magnetic group relative flex h-full flex-col overflow-hidden"
+      className="magnetic group relative flex h-full flex-col overflow-hidden has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-3 has-[a:focus-visible]:outline-tertiary"
     >
       <span
         aria-hidden="true"
@@ -52,7 +54,18 @@ export default function ProjectCard({ project, headingLevel: Heading = "h3" }) {
             {categoryNames.join(" · ")}
           </p>
         )}
-        <Heading className="text-h3">{title}</Heading>
+        <Heading className="text-h3">
+          {href ? (
+            <Link
+              href={href}
+              className="after:absolute after:inset-0 after:z-20 focus-visible:outline-none"
+            >
+              {title}
+            </Link>
+          ) : (
+            title
+          )}
+        </Heading>
         <p className="text-sm text-muted">{summary}</p>
 
         {technologies.length > 0 && (

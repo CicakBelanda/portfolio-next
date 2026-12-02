@@ -1,5 +1,6 @@
 import About from "@/components/sections/About";
 import Hero from "@/components/sections/Hero";
+import Projects from "@/components/sections/Projects";
 
 // Homepage: sections are added in order in their own phases.
 export default function HomePage() {
@@ -7,6 +8,7 @@ export default function HomePage() {
     <main id="main-content" className="flex flex-1 flex-col">
       <Hero />
       <About />
+      <Projects />
     </main>
   );
 }

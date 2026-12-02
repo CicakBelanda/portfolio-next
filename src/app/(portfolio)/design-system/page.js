@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import ProjectsGallery from "@/components/projects/ProjectsGallery";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import Container from "@/components/ui/Container";
@@ -21,6 +22,27 @@ const COLORS = [
   { token: "line", value: "12% mix", note: "Borders (decorative)", swatch: "bg-line" },
   { token: "line-strong", value: "24% mix", note: "Emphasized borders", swatch: "bg-line-strong" },
   { token: "muted", value: "72% mix", note: "Secondary text · 7.6:1", swatch: "bg-muted" },
+];
+
+// Gallery state samples (development only): one sample project, plus a
+// category with no projects to show the empty-category state.
+const SAMPLE_PROJECTS = [
+  {
+    id: "sample",
+    slug: "sample",
+    title: "Sample project",
+    summary: "Development-only sample used to check gallery states.",
+    technologies: ["Sample"],
+    thumbnail: null,
+    isPlaceholder: true,
+    categoryIds: ["sample-a"],
+    categoryNames: ["Sample category A"],
+  },
+];
+
+const SAMPLE_CATEGORIES = [
+  { id: "sample-a", name: "Sample category A", count: 1 },
+  { id: "sample-empty", name: "Empty category", count: 0 },
 ];
 
 const TYPE_SCALE = [
@@ -142,6 +164,20 @@ export default function DesignSystemPage() {
               <p className="text-muted">Geist Mono for technical details only.</p>
             </Card>
           </div>
+        </Container>
+      </Section>
+
+      <Section labelledBy="ds-gallery" className="border-t border-line">
+        <Container className="flex flex-col gap-10">
+          <SectionHeading
+            id="ds-gallery"
+            index="05"
+            label="Project gallery"
+            title="Gallery states"
+            description="Empty collection, and a filter with no matching projects."
+          />
+          <ProjectsGallery projects={[]} categories={[]} />
+          <ProjectsGallery projects={SAMPLE_PROJECTS} categories={SAMPLE_CATEGORIES} />
         </Container>
       </Section>
     </main>

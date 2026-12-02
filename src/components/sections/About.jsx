@@ -3,6 +3,7 @@ import Card from "@/components/ui/Card";
 import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
+import Tag from "@/components/ui/Tag";
 import { getAboutContent } from "@/services/about";
 
 /**
@@ -75,12 +76,7 @@ export default function About() {
               </h3>
               <ul className="flex flex-wrap gap-2">
                 {technicalInterests.map((interest) => (
-                  <li
-                    key={interest}
-                    className="rounded-control border border-line px-3 py-1.5 font-mono text-label uppercase text-secondary"
-                  >
-                    {interest}
-                  </li>
+                  <Tag key={interest}>{interest}</Tag>
                 ))}
               </ul>
             </Card>

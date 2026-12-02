@@ -297,10 +297,49 @@
   transition-delay: calc(var(--reveal-index, 0) * var(--reveal-stagger));
 }
 
+/*
+ * Gallery filter transition: cards fade and rise in after a filter change,
+ * with a short stagger on md+ and none on mobile.
+ */
+:root {
+  --card-stagger: 0ms;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --card-stagger: 60ms;
+  }
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+.card-enter {
+  animation: card-enter 450ms var(--ease-out-quart) both;
+  animation-delay: calc(var(--card-index, 0) * var(--card-stagger));
+}
+
+/* Magnetic hover (hooks/useMagnetic.js sets the offsets on desktop only) */
+.magnetic {
+  translate: var(--magnetic-x, 0px) var(--magnetic-y, 0px);
+  transition-property: translate, background-color, border-color;
+  transition-duration: 400ms, var(--duration-base), var(--duration-base);
+  transition-timing-function: var(--ease-out-quart);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .char-reveal-char,
-  .scroll-indicator-marker {
+  .scroll-indicator-marker,
+  .card-enter {
     animation: none;
+  }
+
+  .magnetic {
+    translate: none;
   }
 
   [data-reveal] {

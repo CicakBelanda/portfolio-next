@@ -5,11 +5,13 @@ import { cn } from "@/lib/cn";
  * - `as` sets the element ("div" by default; use "article" or "li" where
  *   semantics call for it).
  * - `interactive` adds hover feedback for cards that contain a link or action.
- *   Richer project-card interactions are added in Phase 5.
+ * - `padded` (default true) applies the standard inner padding; set it to
+ *   false for cards with edge-to-edge media, and pad the content inside.
  */
 export default function Card({
   as: Tag = "div",
   interactive = false,
+  padded = true,
   className,
   children,
   ...props
@@ -17,7 +19,8 @@ export default function Card({
   return (
     <Tag
       className={cn(
-        "rounded-card border border-line bg-surface p-6",
+        "rounded-card border border-line bg-surface",
+        padded && "p-6",
         interactive &&
           "transition-[background-color,border-color] duration-(--duration-base) ease-out-quart hover:border-line-strong hover:bg-surface-raised",
         className,

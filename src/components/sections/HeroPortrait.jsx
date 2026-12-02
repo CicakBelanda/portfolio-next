@@ -1,4 +1,5 @@
 import Image from "next/image";
+import MediaPlaceholder from "@/components/ui/MediaPlaceholder";
 
 /**
  * Hero profile image. With a real photo, Next.js Image preloads it (it is
@@ -18,14 +19,7 @@ export default function HeroPortrait({ portrait }) {
           className="object-cover"
         />
       ) : (
-        <div
-          role="img"
-          aria-label="Profile photo placeholder"
-          className="placeholder-grid absolute inset-0 flex flex-col items-center justify-center gap-2"
-        >
-          <span className="font-mono text-label uppercase text-muted">Profile photo</span>
-          <span className="font-mono text-label uppercase text-tertiary">Placeholder</span>
-        </div>
+        <MediaPlaceholder label="Profile photo" className="absolute inset-0" />
       )}
     </div>
   );

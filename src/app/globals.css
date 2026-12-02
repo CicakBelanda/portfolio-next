@@ -268,9 +268,44 @@
   }
 }
 
+/*
+ * Scroll reveal (used by components/animations/Reveal.jsx). Elements start
+ * visible; only those below the fold after hydration get data-reveal
+ * ="pending" and animate in. Smaller movement and no stagger on mobile.
+ */
+:root {
+  --reveal-distance: 1rem;
+  --reveal-stagger: 0ms;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --reveal-distance: 1.5rem;
+    --reveal-stagger: 90ms;
+  }
+}
+
+[data-reveal="pending"] {
+  opacity: 0;
+  translate: 0 var(--reveal-distance);
+}
+
+[data-reveal="visible"] {
+  transition:
+    opacity 700ms var(--ease-out-quart),
+    translate 700ms var(--ease-out-quart);
+  transition-delay: calc(var(--reveal-index, 0) * var(--reveal-stagger));
+}
+
 @media (prefers-reduced-motion: reduce) {
   .char-reveal-char,
   .scroll-indicator-marker {
     animation: none;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    translate: none;
+    transition: none;
   }
 }

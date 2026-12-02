@@ -6,7 +6,7 @@
 // their sections exist and the navigation access decision is made.
 export const primaryNavigation = [
   { id: "home", label: "Home", enabled: true },
-  { id: "about", label: "About", enabled: false }, // Phase 4
+  { id: "about", label: "About", enabled: true },
   { id: "projects", label: "Projects", enabled: false }, // Phase 5
   { id: "skills", label: "Skills", enabled: false }, // Phase 7
   { id: "experience", label: "Experience", enabled: false }, // Phase 8

@@ -7,7 +7,7 @@ import Image from "next/image";
  */
 export default function HeroPortrait({ portrait }) {
   return (
-    <div className="relative aspect-[4/5] overflow-hidden rounded-card border border-line bg-surface">
+    <div className="relative aspect-[3/4] overflow-hidden rounded-card border border-line bg-surface">
       {portrait ? (
         <Image
           src={portrait.src}

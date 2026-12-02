@@ -1,10 +1,12 @@
+import About from "@/components/sections/About";
 import Hero from "@/components/sections/Hero";
 
-// Homepage: sections are added below the Hero in their own phases.
+// Homepage: sections are added in order in their own phases.
 export default function HomePage() {
   return (
     <main id="main-content" className="flex flex-1 flex-col">
       <Hero />
+      <About />
     </main>
   );
 }

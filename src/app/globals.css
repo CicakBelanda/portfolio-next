@@ -368,6 +368,44 @@
   animation: detail-wipe 900ms var(--ease-out-quart) 150ms both;
 }
 
+/*
+ * Expandable panel (Experience cards): animates its height by moving the
+ * grid row from 0fr to 1fr. `visibility` keeps closed content out of view
+ * once the close transition ends.
+ */
+.expand-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--duration-base) var(--ease-out-quart),
+    visibility 0s linear var(--duration-base);
+}
+
+.expand-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows var(--duration-base) var(--ease-out-quart);
+}
+
+.expand-panel > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Timeline dots pop in after their entry reveals (Experience timeline) */
+@keyframes timeline-dot-pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+[data-reveal="visible"] .timeline-dot {
+  animation: timeline-dot-pop 500ms var(--ease-out-quart) both;
+  animation-delay: calc(var(--reveal-index, 0) * var(--reveal-stagger) + 200ms);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .char-reveal-char,
   .scroll-indicator-marker,
@@ -375,6 +413,15 @@
   .detail-enter,
   .detail-wipe {
     animation: none;
+  }
+
+  [data-reveal] .timeline-dot {
+    animation: none;
+  }
+
+  .expand-panel,
+  .expand-panel[data-open="true"] {
+    transition: none;
   }
 
   .magnetic {

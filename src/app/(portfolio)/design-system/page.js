@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import ContactForm from "@/components/contact/ContactForm";
 import ProjectsGallery from "@/components/projects/ProjectsGallery";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
@@ -178,6 +179,26 @@ export default function DesignSystemPage() {
           />
           <ProjectsGallery projects={[]} categories={[]} />
           <ProjectsGallery projects={SAMPLE_PROJECTS} categories={SAMPLE_CATEGORIES} />
+        </Container>
+      </Section>
+
+      <Section labelledBy="ds-contact" className="border-t border-line">
+        <Container className="flex flex-col gap-10">
+          <SectionHeading
+            id="ds-contact"
+            index="06"
+            label="Contact form"
+            title="Form states"
+            description="Submitting, sent, and not connected. Submit an empty form to see validation errors."
+          />
+          <div className="grid gap-6 lg:grid-cols-3">
+            {["submitting", "success", "unavailable"].map((state) => (
+              <Card key={state} className="flex flex-col gap-4">
+                <p className="font-mono text-label uppercase text-tertiary">{state}</p>
+                <ContactForm initialStatus={state} />
+              </Card>
+            ))}
+          </div>
         </Container>
       </Section>
     </main>

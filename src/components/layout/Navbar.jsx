@@ -34,8 +34,11 @@ export default function Navbar({ items, siteName }) {
   const headerRef = useRef(null);
   const menuButtonRef = useRef(null);
 
-  const sectionId = useActiveSection(items.map((item) => item.id).join(","));
-  const activeId = isHome ? sectionId : null;
+  // Each item tracks its own section and any section links under it
+  // (for example Experience → Education, Publications, Certifications).
+  const sectionId = useActiveSection(items.flatMap((item) => item.sectionIds).join(","));
+  const activeItem = items.find((item) => item.sectionIds.includes(sectionId));
+  const activeId = isHome ? (activeItem?.id ?? null) : null;
 
   // Compact state: observe a marker at the top of the document instead of
   // listening to scroll events.

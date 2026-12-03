@@ -192,7 +192,7 @@ export default function DesignSystemPage() {
             description="Submitting, sent, and not connected. Submit an empty form to see validation errors."
           />
           <div className="grid gap-6 lg:grid-cols-3">
-            {["submitting", "success", "unavailable"].map((state) => (
+            {["submitting", "opened", "unavailable"].map((state) => (
               <Card key={state} className="flex flex-col gap-4">
                 <p className="font-mono text-label uppercase text-tertiary">{state}</p>
                 <ContactForm initialStatus={state} />

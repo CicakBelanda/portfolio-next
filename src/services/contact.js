@@ -1,4 +1,5 @@
 import { contactContent } from "@/data/contact";
+import { socialLinks } from "@/data/social";
 import { validateContactMessage } from "@/lib/contactValidation";
 
 export function getContactContent() {
@@ -6,24 +7,33 @@ export function getContactContent() {
   return { title, description };
 }
 
+/** The verified contact address from src/data/social.js, or null. */
+export function getContactEmail() {
+  const email = socialLinks.find((link) => link.id === "email" && !link.isPlaceholder);
+  return email?.href?.startsWith("mailto:") ? email.href.slice("mailto:".length) : null;
+}
+
 /**
- * Contact submission boundary (PRD Phase 10.6).
+ * Contact submission boundary (static site, no backend).
  *
- * The form calls only this function. Delivery, storage, and spam protection
- * are not connected yet: the email provider, storage, and spam protection
- * method are decided in Round 4 and implemented in Phase 18, which replaces
- * the body of this function (for example with a Server Action) without
- * changing the form.
+ * The site has no server-side message delivery. A valid message opens the
+ * visitor's email app with a pre-filled `mailto:` draft addressed to the
+ * verified contact email; nothing is stored or sent by the site itself.
  *
  * Resolves to one of:
  * - `{ status: "invalid", errors }`: validation failed.
- * - `{ status: "success" }`: the message was delivered.
- * - `{ status: "error" }`: delivery failed; the visitor can try again.
- * - `{ status: "unavailable" }`: no delivery backend is connected yet.
+ * - `{ status: "opened" }`: the email draft was handed to the email app.
+ * - `{ status: "unavailable" }`: no verified contact email is configured.
  */
 export async function submitContactMessage(values) {
   const errors = validateContactMessage(values);
   if (Object.keys(errors).length > 0) return { status: "invalid", errors };
 
-  return { status: "unavailable" };
+  const email = getContactEmail();
+  if (!email) return { status: "unavailable" };
+
+  const subject = encodeURIComponent(values.subject.trim());
+  const body = encodeURIComponent(`${values.message.trim()}\n\n— ${values.name.trim()} (${values.email.trim()})`);
+  window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+  return { status: "opened" };
 }

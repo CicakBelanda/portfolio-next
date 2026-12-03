@@ -25,8 +25,10 @@ const FIELD_CONFIG = {
 
 const STATUS_MESSAGES = {
   error: "Something went wrong and your message wasn't sent. Please try again.",
+  opened:
+    "Your email app should open with this message ready to send. If it didn't, email me directly using the email link on this page.",
   unavailable:
-    "The contact form isn't connected yet, so your message wasn't sent. Your text is still in the form.",
+    "No contact email is configured, so the message can't be sent from here. Your text is still in the form.",
 };
 
 const CONTROL =
@@ -39,7 +41,8 @@ const CONTROL =
  * accessible errors; submission goes through `submitContactMessage` only.
  * - Errors show after a field is left or after a submit attempt; a failed
  *   submit moves focus to the first invalid field.
- * - States: idle, submitting, success, error, and unavailable (no backend yet).
+ * - States: idle, submitting, opened (mailto: draft handed to the email app),
+ *   error, and unavailable (no contact email configured). No backend.
  * - `initialStatus` exists only for the /design-system state samples.
  */
 export default function ContactForm({ initialStatus = "idle" }) {
@@ -69,7 +72,7 @@ export default function ContactForm({ initialStatus = "idle" }) {
   function handleChange(event) {
     const { name, value } = event.target;
     setValues((current) => ({ ...current, [name]: value }));
-    if (status === "error" || status === "unavailable") setStatus("idle");
+    if (status !== "idle" && status !== "submitting") setStatus("idle");
   }
 
   function handleBlur(event) {
@@ -155,7 +158,7 @@ export default function ContactForm({ initialStatus = "idle" }) {
       <Field idPrefix={idPrefix} name="subject" value={values.subject} error={visibleError("subject")} onChange={handleChange} onBlur={handleBlur} disabled={isSubmitting} />
       <Field idPrefix={idPrefix} name="message" value={values.message} error={visibleError("message")} onChange={handleChange} onBlur={handleBlur} disabled={isSubmitting} />
 
-      {(status === "error" || status === "unavailable") && (
+      {(status === "error" || status === "unavailable" || status === "opened") && (
         <p
           ref={statusRef}
           tabIndex={-1}
@@ -163,7 +166,7 @@ export default function ContactForm({ initialStatus = "idle" }) {
           className="rounded-control border border-tertiary/40 bg-surface px-4 py-3 text-sm text-secondary"
         >
           <span className="font-mono text-label uppercase text-tertiary">
-            {status === "error" ? "Not sent · " : "Not connected · "}
+            {status === "error" ? "Not sent · " : status === "opened" ? "Email draft opened · " : "Not available · "}
           </span>
           {STATUS_MESSAGES[status]}
         </p>

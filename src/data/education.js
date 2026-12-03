@@ -18,7 +18,7 @@ export const educationEntries = [
       "Best Research Paper Presentation Award, ISCBI 2026",
     ],
     research:
-      "Authored 3 Scopus-indexed publications in Machine Learning, NLP (IndoBERT/RoBERTa), and predictive modeling (XGBoost/LSTM).",
+      "Authored 4 Scopus-indexed publications: 3 in AI/ML (Machine Learning, NLP with IndoBERT/RoBERTa, and predictive modeling with XGBoost/LSTM) and 1 in augmented reality.",
     order: 1,
     isPlaceholder: false,
   },

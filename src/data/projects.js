@@ -186,7 +186,10 @@ export const projects = [
       "A native iOS matching card game built with SwiftUI, featuring interactive gameplay, animations, and a polished mobile experience.",
     categoryIds: ["ios"],
     technologies: ["Swift", "SwiftUI", "Xcode", "iOS", "Game Logic", "Animation"],
-    thumbnail: null,
+    thumbnail: {
+      src: "/images/projects/flippa77/thumbnail.png",
+      alt: "FLIPPA77 promo: an iOS memory card game, with iPhone screens of the start menu and a game board",
+    },
     status: "published",
     order: 5,
     year: "2025",

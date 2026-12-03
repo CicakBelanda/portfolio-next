@@ -33,6 +33,8 @@ export function getPublications() {
       title: publication.title,
       authors: publication.authors,
       venue: publication.venue,
+      publisher: publication.publisher ?? null,
+      published: formatMonth(publication.published) ?? (publication.year ? String(publication.year) : null),
       year: publication.year,
       description: publication.description,
       indexing: publication.indexing,

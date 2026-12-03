@@ -23,7 +23,7 @@ export default function Publications() {
             index="06"
             label="Publications"
             title="Research papers"
-            description="Scopus-indexed international publications in AI and machine learning."
+            description="Scopus-indexed international publications in AI and machine learning, and augmented reality."
           />
           {researchAreas.length > 0 && (
             <div className="flex flex-col gap-3">
@@ -52,12 +52,15 @@ export default function Publications() {
 function PublicationCard({ publication, number }) {
   const titleId = `${publication.id}-title`;
   const label = String(number).padStart(2, "0");
+  // Placeholders list every field ("Awaiting details"); verified records
+  // show only the fields that have a value.
   const fields = [
     { label: "Authors", value: publication.authors.length ? publication.authors.join(", ") : null },
     { label: "Venue", value: publication.venue },
-    { label: "Year", value: publication.year },
+    { label: "Publisher", value: publication.publisher },
+    { label: "Published", value: publication.published },
     { label: "Indexing", value: publication.indexing.join(", ") || null },
-  ];
+  ].filter((field) => field.value || (publication.isPlaceholder && field.label !== "Publisher"));
 
   return (
     <Card as="article" aria-labelledby={titleId} className="flex w-full flex-col gap-5">

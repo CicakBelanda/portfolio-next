@@ -58,6 +58,7 @@ export default function ProjectCard({ project, headingLevel: Heading = "h3" }) {
           {href ? (
             <Link
               href={href}
+              transitionTypes={["project-open"]}
               className="after:absolute after:inset-0 after:z-20 focus-visible:outline-none"
             >
               {title}

@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import Magnetic from "@/components/animations/Magnetic";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import { getSiteProfile, getSocialLinks } from "@/services/site";
@@ -43,10 +44,12 @@ export default async function Footer() {
           </ul>
         )}
 
-        <Button href="#main-content" variant="secondary" className="self-start md:self-auto">
-          Back to Top
-          <span aria-hidden="true">↑</span>
-        </Button>
+        <Magnetic className="self-start md:self-auto">
+          <Button href="#main-content" variant="secondary">
+            Back to Top
+            <span aria-hidden="true">↑</span>
+          </Button>
+        </Magnetic>
       </Container>
     </footer>
   );

@@ -1,25 +1,25 @@
-import Image from "next/image";
-
 /**
- * One technology: icon (or a Geist Mono monogram fallback) above its name.
- * Hover (CSS only): the tile lifts slightly and the monogram fills with the
- * Tertiary accent, keeping dark text for contrast. A fixed minimum height
- * keeps every tile the same size, even when a name wraps to two lines.
+ * One technology in the skills ticker: logo (or text fallback) beside its
+ * name. Logos are single-color SVGs drawn with a CSS mask (`.skill-logo` in
+ * globals.css), so every mark uses the same color, size, and alignment.
+ * Decorative copies: the ticker hides them from assistive technology and
+ * provides one accessible list instead. `isClone` marks repeats used only for
+ * the seamless loop; the static (reduced-motion) layout removes them.
  */
-export default function SkillTile({ skill }) {
+export default function SkillTile({ skill, isClone = false }) {
   return (
-    <li className="group/skill flex min-h-28 flex-col justify-between gap-3 rounded-control border border-line bg-primary p-3 transition-[translate,border-color] duration-(--duration-base) ease-out-quart hover:-translate-y-0.5 hover:border-line-strong">
-      <span
-        aria-hidden="true"
-        className="grid size-10 shrink-0 place-items-center rounded-control border border-line font-mono text-label text-secondary transition-[background-color,border-color,color] duration-(--duration-base) ease-out-quart group-hover/skill:border-tertiary group-hover/skill:bg-tertiary group-hover/skill:text-primary"
-      >
-        {skill.icon ? (
-          <Image src={skill.icon} alt="" width={20} height={20} />
-        ) : (
-          skill.abbreviation
-        )}
-      </span>
-      <span className="min-w-0 text-sm leading-snug text-secondary">{skill.name}</span>
+    <li
+      data-clone={isClone || undefined}
+      className="flex shrink-0 items-center gap-2.5 rounded-control border border-line bg-surface py-2 pr-3.5 pl-2.5 md:gap-3 md:py-2.5 md:pr-4 md:pl-3"
+    >
+      {skill.icon ? (
+        <span className="skill-logo" style={{ "--logo": `url(${skill.icon})` }} />
+      ) : (
+        <span className="grid h-5 min-w-5 place-items-center rounded-[3px] border border-line-strong px-1 font-mono text-[0.625rem] leading-none text-muted">
+          {skill.abbreviation}
+        </span>
+      )}
+      <span className="text-sm whitespace-nowrap text-secondary">{skill.name}</span>
     </li>
   );
 }

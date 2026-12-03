@@ -33,7 +33,7 @@ export default function ProjectDetail({ project, relatedProjects }) {
     <main id="main-content" className="flex-1 pt-28 pb-section md:pt-32">
       <Container className="flex flex-col gap-12 md:gap-16">
         <div className="detail-enter" style={{ "--enter-index": 0 }}>
-          <Button href="/#projects" variant="secondary">
+          <Button href="/#projects" variant="secondary" transitionTypes={["page-open"]}>
             <span aria-hidden="true">←</span>
             Back to Projects
           </Button>

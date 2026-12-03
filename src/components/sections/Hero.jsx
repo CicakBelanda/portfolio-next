@@ -1,4 +1,5 @@
 import CharReveal from "@/components/animations/CharReveal";
+import Magnetic from "@/components/animations/Magnetic";
 import TextScramble from "@/components/animations/TextScramble";
 import HeroPortrait from "@/components/sections/HeroPortrait";
 import Button from "@/components/ui/Button";
@@ -36,9 +37,11 @@ export default function Hero() {
 
           <div className="flex flex-col items-start gap-3 pt-2">
             {cvHref ? (
-              <Button href={cvHref} size="lg" download>
-                Download CV
-              </Button>
+              <Magnetic>
+                <Button href={cvHref} size="lg" download>
+                  Download CV
+                </Button>
+              </Magnetic>
             ) : (
               <>
                 <Button size="lg" disabled aria-describedby="cv-placeholder-note">

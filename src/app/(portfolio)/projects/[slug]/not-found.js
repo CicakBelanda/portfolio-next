@@ -11,7 +11,7 @@ export default function ProjectNotFound() {
         <p className="max-w-reading text-muted">
           This project doesn&rsquo;t exist or isn&rsquo;t published yet.
         </p>
-        <Button href="/#projects" variant="secondary">
+        <Button href="/#projects" variant="secondary" transitionTypes={["page-open"]}>
           <span aria-hidden="true">←</span>
           Back to Projects
         </Button>

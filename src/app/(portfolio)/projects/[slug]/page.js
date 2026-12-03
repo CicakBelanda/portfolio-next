@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import PageTransition from "@/components/animations/PageTransition";
 import ProjectDetail from "@/components/projects/ProjectDetail";
 import {
   getProjectBySlug,
@@ -34,5 +35,9 @@ export default async function ProjectPage({ params }) {
   const project = getProjectBySlug(slug);
   if (!project) notFound();
 
-  return <ProjectDetail project={project} relatedProjects={getRelatedProjects(slug)} />;
+  return (
+    <PageTransition>
+      <ProjectDetail project={project} relatedProjects={getRelatedProjects(slug)} />
+    </PageTransition>
+  );
 }

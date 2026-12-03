@@ -79,6 +79,10 @@ export default function Navbar({ items, siteName }) {
 
   const closeMenu = () => setIsMenuOpen(false);
 
+  // From other pages, links back to the homepage use the subtle page
+  // transition. On the homepage they only scroll, so they carry no type.
+  const transitionTypes = isHome ? undefined : ["page-open"];
+
   return (
     <>
       <div
@@ -86,8 +90,10 @@ export default function Navbar({ items, siteName }) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-6"
       />
+      {/* Named for page transitions: the header stays still while pages animate. */}
       <header
         ref={headerRef}
+        style={{ viewTransitionName: "site-header" }}
         className="fixed inset-x-0 top-0 z-50 px-gutter pt-3 md:pt-4"
       >
         <div
@@ -101,6 +107,7 @@ export default function Navbar({ items, siteName }) {
           <div className="flex items-center justify-between gap-6">
             <Link
               href="/#home"
+              transitionTypes={transitionTypes}
               className="inline-flex min-h-11 min-w-0 items-center font-mono text-label uppercase text-secondary"
             >
               <span className="truncate">{siteName}</span>
@@ -112,6 +119,7 @@ export default function Navbar({ items, siteName }) {
                   <li key={item.id}>
                     <Link
                       href={item.href}
+                      transitionTypes={transitionTypes}
                       aria-current={activeId === item.id ? "location" : undefined}
                       className={cn(LINK_BASE, INDICATOR, "px-3 text-sm after:inset-x-3")}
                     >
@@ -159,6 +167,7 @@ export default function Navbar({ items, siteName }) {
                   <li key={item.id}>
                     <Link
                       href={item.href}
+                      transitionTypes={transitionTypes}
                       onClick={closeMenu}
                       aria-current={activeId === item.id ? "location" : undefined}
                       className={cn(LINK_BASE, INDICATOR, "w-full px-2 text-base after:left-2 after:w-6")}

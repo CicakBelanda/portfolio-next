@@ -1,54 +1,85 @@
+import { Fragment } from "react";
 import Reveal from "@/components/animations/Reveal";
 import SkillTile from "@/components/skills/SkillTile";
-import Card from "@/components/ui/Card";
+import TickerPauseButton from "@/components/skills/TickerPauseButton";
 import Container from "@/components/ui/Container";
-import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { getSkillGroups } from "@/services/skills";
+import { getSkillTickerRows, getSkills } from "@/services/skills";
 
-/** Tools & Skills (PRD Section 4.5): categorized grid of technology tiles. */
+// Each half of a row's track repeats the row this many times, so one half is
+// always wider than the container and the loop never shows a gap.
+const REPEAT = 2;
+// Seconds per item per half-track, and a per-row factor so the rows move at
+// slightly different speeds. Rows 1 and 3 move left, row 2 moves right.
+const SECONDS_PER_ITEM = 2.6;
+const ROW_SPEED = [1, 1.06, 0.82];
+
+/**
+ * Tools & Skills (PRD Section 4.5): a compact three-row ticker of technology
+ * logos and names, looping seamlessly in alternating directions (CSS only;
+ * `.ticker-*` in globals.css).
+ *
+ * Each track holds two identical halves and moves by exactly half its width,
+ * so the loop is seamless. Edges fade with a mask. Movement pauses on hover,
+ * on keyboard focus, and with the pause button.
+ *
+ * Accessibility: the moving rows (with their duplicated items) are hidden
+ * from assistive technology; a visually hidden list names every technology
+ * once. Under reduced motion the rows stop, duplicates are removed, and the
+ * items wrap into a static layout.
+ */
 export default function Skills() {
-  const groups = getSkillGroups();
+  const rows = getSkillTickerRows();
+  const skills = getSkills();
 
   return (
-    <Section id="skills" labelledBy="skills-title" className="border-t border-line">
-      <Container className="flex flex-col gap-12">
+    <section id="skills" aria-labelledby="skills-title" className="border-t border-line py-16 md:py-20">
+      <Container className="flex flex-col gap-8">
         <Reveal index={0}>
-          <SectionHeading
-            id="skills-title"
-            index="03"
-            label="Skills"
-            title="Tools & skills"
-            description="Technologies and practices from my AI, data, and iOS work, grouped by discipline."
-          />
+          <SectionHeading id="skills-title" index="03" label="Skills" title="Tools & skills" />
         </Reveal>
 
-        <div className="grid gap-6 lg:grid-cols-2">
-          {groups.map((group, index) => (
-            <Reveal key={group.id} index={index % 2} className="flex">
-              <Card
-                as="section"
-                aria-labelledby={`skills-${group.id}-title`}
-                className="flex w-full flex-col gap-5"
+        <Reveal index={1}>
+          <div data-ticker className="flex flex-col gap-2.5 md:gap-3">
+            <ul className="sr-only">
+              {skills.map((skill) => (
+                <li key={skill.id}>{skill.name}</li>
+              ))}
+            </ul>
+
+            {rows.map((row, rowIndex) => (
+              <div
+                key={rowIndex}
+                aria-hidden="true"
+                className="ticker-row"
+                data-direction={rowIndex % 2 === 1 ? "right" : "left"}
+                style={{
+                  "--ticker-duration": `${(row.length * REPEAT * SECONDS_PER_ITEM * ROW_SPEED[rowIndex % ROW_SPEED.length]).toFixed(1)}s`,
+                }}
               >
-                <div className="flex items-baseline justify-between gap-4">
-                  <h3 id={`skills-${group.id}-title`} className="text-h3">
-                    {group.name}
-                  </h3>
-                  <span aria-hidden="true" className="font-mono text-label text-muted">
-                    {String(group.skills.length).padStart(2, "0")}
-                  </span>
-                </div>
-                <ul className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3">
-                  {group.skills.map((skill) => (
-                    <SkillTile key={skill.id} skill={skill} />
+                <div className="ticker-track">
+                  {[0, 1].map((half) => (
+                    <ul key={half} className="ticker-half" data-clone={half > 0 || undefined}>
+                      {Array.from({ length: REPEAT }, (_, pass) => (
+                        <Fragment key={pass}>
+                          {row.map((skill) => (
+                            <SkillTile key={skill.id} skill={skill} isClone={pass > 0} />
+                          ))}
+                        </Fragment>
+                      ))}
+                    </ul>
                   ))}
-                </ul>
-              </Card>
-            </Reveal>
-          ))}
-        </div>
+                </div>
+              </div>
+            ))}
+
+            <div className="flex justify-end">
+              <TickerPauseButton />
+            </div>
+          </div>
+        </Reveal>
       </Container>
-    </Section>
+    </section>
   );
 }
+

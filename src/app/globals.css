@@ -406,6 +406,403 @@
   animation-delay: calc(var(--reveal-index, 0) * var(--reveal-stagger) + 200ms);
 }
 
+/* ------------------------------------------------------------------------ */
+/* 6. Global animation system (Phase 11)                                    */
+/* ------------------------------------------------------------------------ */
+
+/*
+ * Cinematic intro (components/animations/SiteIntro.jsx). Shown only when its
+ * inline script sets data-state="playing"; hero animations pause until the
+ * intro starts leaving, so they play when the page is revealed.
+ */
+@property --intro-progress {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.site-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  background-color: var(--primary);
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: center;
+  cursor: pointer;
+}
+
+@keyframes intro-line {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+@keyframes intro-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes intro-count {
+  to {
+    --intro-progress: 100;
+  }
+}
+
+@keyframes intro-leave {
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+.site-intro-line {
+  animation: intro-line 500ms var(--ease-out-quart) both;
+  animation-delay: calc(var(--line, 0) * 110ms);
+}
+
+.site-intro-fill {
+  animation: intro-fill 900ms cubic-bezier(0.65, 0, 0.35, 1) 250ms both;
+}
+
+.site-intro-count {
+  counter-reset: intro-progress var(--intro-progress);
+  animation: intro-count 900ms cubic-bezier(0.65, 0, 0.35, 1) 250ms both;
+}
+
+.site-intro-count::after {
+  content: counter(intro-progress) "%";
+}
+
+.site-intro[data-state="leaving"] {
+  pointer-events: none;
+  animation: intro-leave 600ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+.site-intro[data-state="leaving"][data-skipped] {
+  animation-duration: 300ms;
+}
+
+body:has(#site-intro[data-state="playing"]) :is(.char-reveal-char, .scroll-indicator-marker) {
+  animation-play-state: paused;
+}
+
+/*
+ * Custom cursor (components/animations/CustomCursor.jsx). Position is set
+ * with `translate` from JavaScript; feedback uses `scale` and colors, so the
+ * two never fight. Never shown on touch devices.
+ */
+.cursor {
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-out-quart);
+}
+
+.cursor[data-visible="true"] {
+  opacity: 1;
+}
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 110;
+  pointer-events: none;
+  border-radius: 9999px;
+}
+
+.cursor-dot {
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  background-color: var(--tertiary);
+  view-transition-name: cursor-dot;
+}
+
+.cursor-ring {
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
+  border: 1px solid var(--line-strong);
+  view-transition-name: cursor-ring;
+  transition:
+    scale var(--duration-base) var(--ease-out-quart),
+    border-color var(--duration-base) var(--ease-out-quart),
+    opacity var(--duration-fast) var(--ease-out-quart);
+}
+
+.cursor[data-state="link"] .cursor-ring {
+  scale: 1.5;
+  border-color: var(--tertiary);
+}
+
+.cursor[data-state="hidden"] :is(.cursor-ring, .cursor-dot) {
+  opacity: 0;
+}
+
+.cursor[data-pressed="true"] .cursor-ring {
+  scale: 0.85;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor {
+    display: none;
+  }
+}
+
+/*
+ * Scroll progress (components/animations/ScrollProgress.jsx). CSS
+ * scroll-driven animation where supported; otherwise the component sets
+ * --scroll-progress. It follows scrolling 1:1, so it stays on under reduced
+ * motion.
+ */
+.scroll-progress {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 60;
+  height: 2px;
+  pointer-events: none;
+  view-transition-name: scroll-progress;
+}
+
+.scroll-progress-bar {
+  height: 100%;
+  background-color: var(--tertiary);
+  transform-origin: left;
+  transform: scaleX(var(--scroll-progress, 0));
+}
+
+@keyframes scroll-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress-bar {
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+/*
+ * Parallax (selective): media drifts slightly inside its frame as it
+ * crosses the viewport. Large screens only, CSS scroll-driven animations
+ * only (no JavaScript fallback), never under reduced motion. Applied to
+ * images, never to text.
+ */
+@keyframes parallax-media {
+  from {
+    transform: translateY(-4%) scale(1.08);
+  }
+  to {
+    transform: translateY(4%) scale(1.08);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+    .parallax-media {
+      animation: parallax-media linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+/* Hero viewfinder (components/sections/PortraitViewfinder.jsx) */
+.viewfinder-corner {
+  position: absolute;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-color: color-mix(in oklab, var(--secondary) 70%, transparent);
+}
+
+.viewfinder-line,
+.viewfinder-readout {
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-out-quart);
+}
+
+.viewfinder-line {
+  position: absolute;
+  background-color: color-mix(in oklab, var(--tertiary) 70%, transparent);
+}
+
+.viewfinder-line-x {
+  inset-inline: 0;
+  top: var(--vf-y, 50%);
+  height: 1px;
+}
+
+.viewfinder-line-y {
+  inset-block: 0;
+  left: var(--vf-x, 50%);
+  width: 1px;
+}
+
+.viewfinder[data-active="true"] :is(.viewfinder-line, .viewfinder-readout) {
+  opacity: 1;
+}
+
+/*
+ * Page transitions (components/animations/PageTransition.jsx, React
+ * <ViewTransition>). The page root does not crossfade; only pages with a
+ * transition type animate. The header, cursor, and progress bar stay still.
+ */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-group(site-header),
+::view-transition-group(scroll-progress),
+::view-transition-group(cursor-dot),
+::view-transition-group(cursor-ring) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header),
+::view-transition-old(scroll-progress),
+::view-transition-old(cursor-dot),
+::view-transition-old(cursor-ring) {
+  display: none;
+}
+
+::view-transition-new(site-header),
+::view-transition-new(scroll-progress),
+::view-transition-new(cursor-dot),
+::view-transition-new(cursor-ring) {
+  animation: none;
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes vt-recede {
+  to {
+    opacity: 0;
+    transform: translateY(-1.5rem) scale(0.98);
+  }
+}
+
+@keyframes vt-curtain {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Standard navigation: subtle */
+::view-transition-old(.page-exit) {
+  animation: vt-fade-out 150ms var(--ease-out-quart) both;
+}
+
+::view-transition-new(.page-enter) {
+  animation: vt-fade-in-up 250ms var(--ease-out-quart) 120ms both;
+}
+
+/* Opening a project: the page recedes, then the project wipes up into view */
+::view-transition-old(.project-exit) {
+  animation: vt-recede 300ms cubic-bezier(0.5, 0, 0.75, 0) both;
+}
+
+::view-transition-new(.project-enter) {
+  animation: vt-curtain 650ms cubic-bezier(0.76, 0, 0.24, 1) 150ms both;
+}
+
+/*
+ * Skills ticker (components/sections/Skills.jsx). Each track holds two
+ * identical halves and moves by exactly -50%, so the loop is seamless; every
+ * half ends with the same trailing gap as between items. Rows move at
+ * slightly different speeds (--ticker-duration) in alternating directions,
+ * pause on hover, focus, or the pause button, and fade at the edges.
+ */
+.skill-logo {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  background-color: var(--secondary);
+  mask: var(--logo) center / contain no-repeat;
+}
+
+.ticker-row {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-left var(--ticker-duration, 50s) linear infinite;
+}
+
+.ticker-row[data-direction="right"] .ticker-track {
+  animation-name: ticker-right;
+}
+
+.ticker-half {
+  display: flex;
+  gap: 0.625rem;
+  padding-right: 0.625rem;
+}
+
+@media (min-width: 48rem) {
+  .ticker-half {
+    gap: 0.75rem;
+    padding-right: 0.75rem;
+  }
+}
+
+@keyframes ticker-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes ticker-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+[data-ticker]:hover .ticker-track,
+[data-ticker]:focus-within .ticker-track,
+[data-ticker][data-paused] .ticker-track {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .char-reveal-char,
   .scroll-indicator-marker,
@@ -417,6 +814,50 @@
 
   [data-reveal] .timeline-dot {
     animation: none;
+  }
+
+  .site-intro {
+    display: none !important;
+  }
+
+  /* Skills ticker: static, wrapped, no duplicates, no edge fade. */
+  .ticker-row {
+    mask-image: none;
+  }
+
+  .ticker-track {
+    width: auto;
+    animation: none !important;
+  }
+
+  .ticker-half {
+    flex-wrap: wrap;
+    padding-right: 0;
+  }
+
+  [data-ticker] [data-clone] {
+    display: none;
+  }
+
+  .cursor {
+    display: none;
+  }
+
+  /* Scroll progress follows the scroll position, so it stays on. */
+  .scroll-progress-bar {
+    animation-duration: auto !important;
+  }
+
+  .viewfinder-line,
+  .viewfinder-readout {
+    display: none;
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
   }
 
   .expand-panel,

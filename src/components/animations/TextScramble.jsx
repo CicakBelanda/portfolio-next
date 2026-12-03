@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { INTRO_END_EVENT } from "@/components/animations/SiteIntroController";
 import usePrefersReducedMotion from "@/hooks/usePrefersReducedMotion";
 
 const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/<>#*";
@@ -13,6 +14,7 @@ const FRAME_INTERVAL = 45; // ms between glyph changes, to avoid flicker
  * - The real text is rendered on the server and is always readable; the
  *   effect only starts after hydration and ends on the real text.
  * - Shorter on small screens; skipped entirely under reduced motion.
+ * - Waits for the site intro to start leaving, if it is playing.
  * - Assistive technology reads the visually hidden copy, never the glyphs.
  * Best used with a monospace font so the width never changes.
  */
@@ -57,8 +59,17 @@ export default function TextScramble({ text, className }) {
       frameId = requestAnimationFrame(step);
     }
 
-    frameId = requestAnimationFrame(step);
+    function begin() {
+      frameId = requestAnimationFrame(step);
+    }
+
+    const intro = document.getElementById("site-intro");
+    const isIntroPlaying = intro?.dataset.state === "playing";
+    if (isIntroPlaying) window.addEventListener(INTRO_END_EVENT, begin, { once: true });
+    else begin();
+
     return () => {
+      window.removeEventListener(INTRO_END_EVENT, begin);
       cancelAnimationFrame(frameId);
       textNode.nodeValue = text;
     };

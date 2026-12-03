@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import Magnetic from "@/components/animations/Magnetic";
 import Button from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 import { CONTACT_FIELDS, CONTACT_LIMITS, validateContactMessage } from "@/lib/contactValidation";
@@ -169,22 +170,24 @@ export default function ContactForm({ initialStatus = "idle" }) {
       )}
 
       <div className="flex flex-wrap items-center gap-4">
-        <Button type="submit" size="lg" aria-disabled={isSubmitting || undefined}>
-          {isSubmitting ? (
-            <>
-              <span
-                aria-hidden="true"
-                className="size-4 rounded-full border-2 border-primary/30 border-t-primary motion-safe:animate-spin"
-              />
-              Sending…
-            </>
-          ) : (
-            <>
-              Send message
-              <span aria-hidden="true">→</span>
-            </>
-          )}
-        </Button>
+        <Magnetic>
+          <Button type="submit" size="lg" aria-disabled={isSubmitting || undefined}>
+            {isSubmitting ? (
+              <>
+                <span
+                  aria-hidden="true"
+                  className="size-4 rounded-full border-2 border-primary/30 border-t-primary motion-safe:animate-spin"
+                />
+                Sending…
+              </>
+            ) : (
+              <>
+                Send message
+                <span aria-hidden="true">→</span>
+              </>
+            )}
+          </Button>
+        </Magnetic>
         <span role="status" className="sr-only">
           {isSubmitting ? "Sending your message…" : ""}
         </span>

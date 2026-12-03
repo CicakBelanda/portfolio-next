@@ -10,7 +10,7 @@ export default function Education() {
   const entries = getEducation();
 
   return (
-    <Section id="education" labelledBy="education-title" className="border-t border-line">
+    <Section id="education" labelledBy="education-title" className="ground-alt">
       <Container className="grid gap-12 lg:grid-cols-12 lg:gap-10">
         <Reveal index={0} className="lg:col-span-5">
           <SectionHeading

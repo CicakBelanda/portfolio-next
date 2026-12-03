@@ -3,8 +3,9 @@ import { cn } from "@/lib/cn";
 
 const BASE =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-control font-medium " +
-  "transition-[background-color,border-color,color,transform] duration-(--duration-fast) ease-out-quart " +
-  "active:translate-y-px " +
+  "transition-[background-color,border-color,color,translate,scale] duration-(--duration-fast) ease-out-quart " +
+  // Steps up 1px on hover and presses 1px down on click (hover is fine-pointer only).
+  "hover:-translate-y-px active:translate-y-px active:scale-[0.985] " +
   "disabled:pointer-events-none disabled:opacity-50 " +
   "aria-disabled:pointer-events-none aria-disabled:opacity-50";
 

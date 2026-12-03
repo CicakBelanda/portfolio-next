@@ -109,5 +109,5 @@ export const experienceEntries = [
 
 export const experienceTypes = {
   work: "Work",
-  leadership: "Leadership",
+  leadership: "Organization",
 };

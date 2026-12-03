@@ -8,9 +8,10 @@ import { cn } from "@/lib/cn";
  * Expandable experience card (PRD Section 4.6).
  * The role and organization form a disclosure button (aria-expanded,
  * aria-controls). Period, location, and summary stay visible; the panel holds
- * responsibilities and technologies. The panel opens with a CSS height
- * transition (`.expand-panel` in globals.css, instant under reduced motion)
- * and is `inert` while closed, so hidden content is not focusable or announced.
+ * responsibilities and technologies. The panel opens at once (no height
+ * animation) and its content fades in and settles (`.expand-panel` in
+ * globals.css; no movement under reduced motion). It is `inert` while closed,
+ * so hidden content is not focusable or announced.
  */
 export default function ExperienceCard({ entry, defaultOpen = false }) {
   const [isOpen, setIsOpen] = useState(defaultOpen);
@@ -23,7 +24,7 @@ export default function ExperienceCard({ entry, defaultOpen = false }) {
       data-open={isOpen}
       className="rounded-card border border-line bg-surface transition-[background-color,border-color] duration-(--duration-base) ease-out-quart hover:border-line-strong data-[open=true]:border-line-strong data-[open=true]:bg-surface-raised"
     >
-      <h3 className="text-h3">
+      <h4 className="text-h3">
         <button
           id={buttonId}
           type="button"
@@ -49,13 +50,12 @@ export default function ExperienceCard({ entry, defaultOpen = false }) {
             />
           </span>
         </button>
-      </h3>
+      </h4>
 
       <div className="flex flex-col gap-3 px-5 pt-3 pb-5 sm:px-6 sm:pb-6">
         <p className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-label uppercase text-muted">
           <span className="md:hidden">{entry.period}</span>
           {entry.location && <span>{entry.location}</span>}
-          {entry.typeLabel && <span className="text-tertiary">{entry.typeLabel}</span>}
         </p>
         <p className="max-w-reading text-sm text-secondary">{entry.summary}</p>
       </div>
@@ -71,7 +71,7 @@ export default function ExperienceCard({ entry, defaultOpen = false }) {
         <div>
           <div className="flex flex-col gap-6 border-t border-line px-5 py-5 sm:px-6 sm:py-6">
             <div className="flex flex-col gap-3">
-              <h4 className="font-mono text-label uppercase text-muted">Responsibilities</h4>
+              <h5 className="font-mono text-label uppercase text-muted">Responsibilities</h5>
               <ul className="flex max-w-reading flex-col gap-3">
                 {entry.responsibilities.map((item) => (
                   <li key={item} className="flex gap-3 text-sm text-muted">
@@ -84,7 +84,7 @@ export default function ExperienceCard({ entry, defaultOpen = false }) {
 
             {entry.technologies.length > 0 && (
               <div className="flex flex-col gap-3">
-                <h4 className="font-mono text-label uppercase text-muted">Technologies</h4>
+                <h5 className="font-mono text-label uppercase text-muted">Technologies</h5>
                 <ul className="flex flex-wrap gap-2">
                   {entry.technologies.map((technology) => (
                     <Tag key={technology}>{technology}</Tag>

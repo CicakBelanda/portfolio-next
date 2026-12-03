@@ -14,7 +14,7 @@ export default function Certifications() {
   const certifications = getCertifications();
 
   return (
-    <Section id="certifications" labelledBy="certifications-title" className="border-t border-line">
+    <Section id="certifications" labelledBy="certifications-title" continues className="ground-alt">
       <Container className="flex flex-col gap-12">
         <Reveal index={0}>
           <SectionHeading

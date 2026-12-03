@@ -127,9 +127,9 @@ export default function ContactForm({ initialStatus = "idle" }) {
         className="flex flex-col items-start gap-4 rounded-card border border-tertiary/40 bg-surface p-6 sm:p-8"
       >
         <p className="font-mono text-label uppercase text-tertiary">Message sent</p>
-        <p className="text-lead text-secondary">Thanks for reaching out. I&apos;ll get back to you soon.</p>
+        <p className="text-lead text-secondary">Thanks for reaching out. I’ll get back to you soon.</p>
         <Button variant="secondary" onClick={resetForm}>
-          Send another message
+          Send Another Message
         </Button>
       </div>
     );
@@ -182,7 +182,7 @@ export default function ContactForm({ initialStatus = "idle" }) {
               </>
             ) : (
               <>
-                Send message
+                Send Message
                 <span aria-hidden="true">→</span>
               </>
             )}

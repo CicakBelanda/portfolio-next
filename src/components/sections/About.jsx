@@ -23,7 +23,7 @@ export default function About() {
   } = getAboutContent();
 
   return (
-    <Section id="about" labelledBy="about-title" className="border-t border-line">
+    <Section id="about" labelledBy="about-title">
       <Container className="grid gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="flex flex-col gap-8 lg:col-span-7">
           <Reveal index={0}>

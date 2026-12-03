@@ -23,7 +23,11 @@ export default async function Footer() {
   const year = await getCopyrightYear();
 
   return (
-    <footer className="border-t border-line">
+    <footer className="overflow-hidden border-t border-line">
+      {/* Closing type moment: the name set large, decorative (the copyright names it). */}
+      <Container aria-hidden="true" className="pt-14 md:pt-20">
+        <p className="footer-wordmark font-semibold sm:whitespace-nowrap">{name}</p>
+      </Container>
       <Container className="flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
         <p className="font-mono text-label uppercase text-muted">
           © {year} {name}

@@ -15,7 +15,7 @@ export default function Publications() {
   const { researchAreas, items } = getPublications();
 
   return (
-    <Section id="publications" labelledBy="publications-title" className="border-t border-line">
+    <Section id="publications" labelledBy="publications-title" continues className="ground-alt">
       <Container className="flex flex-col gap-12">
         <Reveal index={0} className="flex flex-col gap-8">
           <SectionHeading

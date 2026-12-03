@@ -10,7 +10,7 @@ export default function Projects() {
   const { projects, categories } = getProjectGallery();
 
   return (
-    <Section id="projects" labelledBy="projects-title" className="border-t border-line">
+    <Section id="projects" labelledBy="projects-title">
       <Container className="flex flex-col gap-12">
         <Reveal index={0}>
           <SectionHeading

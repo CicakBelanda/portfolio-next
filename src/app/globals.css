@@ -325,10 +325,17 @@
 
 /* Magnetic hover (hooks/useMagnetic.js sets the offsets on desktop only) */
 .magnetic {
-  translate: var(--magnetic-x, 0px) var(--magnetic-y, 0px);
+  translate: var(--magnetic-x, 0px) calc(var(--magnetic-y, 0px) + var(--lift, 0px));
   transition-property: translate, background-color, border-color;
   transition-duration: 400ms, var(--duration-base), var(--duration-base);
   transition-timing-function: var(--ease-out-quart);
+}
+
+/* A linked card lifts 2px on hover, on top of any magnetic drift. */
+@media (hover: hover) and (pointer: fine) {
+  .lift:hover {
+    --lift: -2px;
+  }
 }
 
 /*
@@ -369,28 +376,38 @@
 }
 
 /*
- * Expandable panel (Experience cards): animates its height by moving the
- * grid row from 0fr to 1fr. `visibility` keeps closed content out of view
- * once the close transition ends.
+ * Expandable panel (Experience cards): opens by switching the grid row from
+ * 0fr to 1fr at once; only opacity and position animate (no height
+ * animation). `visibility` keeps closed content out of view.
  */
 .expand-panel {
   display: grid;
   grid-template-rows: 0fr;
   visibility: hidden;
-  transition:
-    grid-template-rows var(--duration-base) var(--ease-out-quart),
-    visibility 0s linear var(--duration-base);
 }
 
 .expand-panel[data-open="true"] {
   grid-template-rows: 1fr;
   visibility: visible;
-  transition: grid-template-rows var(--duration-base) var(--ease-out-quart);
 }
 
 .expand-panel > * {
   min-height: 0;
   overflow: hidden;
+}
+
+/* The height changes at once (no animated height); the content fades and settles. */
+.expand-panel > * > * {
+  opacity: 0;
+  translate: 0 -0.5rem;
+}
+
+.expand-panel[data-open="true"] > * > * {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity var(--duration-base) var(--ease-out-quart),
+    translate var(--duration-base) var(--ease-out-quart);
 }
 
 /* Timeline dots pop in after their entry reveals (Experience timeline) */
@@ -803,6 +820,134 @@ body:has(#site-intro[data-state="playing"]) :is(.char-reveal-char, .scroll-indic
   animation-play-state: paused;
 }
 
+/* ------------------------------------------------------------------------ */
+/* 7. Grounds, texture, and section motion (visual refinement)             */
+/* ------------------------------------------------------------------------ */
+
+/*
+ * Content rails: two hairlines on the content edges, fixed behind the page,
+ * like the margins of a technical drawing. Static; hidden under the grounds
+ * of banded sections and cards. Large screens only.
+ */
+.site-rails {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  display: none;
+}
+
+.site-rails > div {
+  height: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  border-inline: 1px solid color-mix(in oklab, var(--secondary) 6%, var(--primary));
+}
+
+@media (min-width: 64rem) {
+  .site-rails {
+    display: block;
+  }
+}
+
+/*
+ * Banded ground: one step lighter than the page, used for the Skills band
+ * and the credentials band (Education, Publications, Certifications). Cards
+ * inside drop one step so they still read as panels.
+ */
+.ground-alt {
+  background-color: color-mix(in oklab, var(--secondary) 3.5%, var(--primary));
+  --surface: var(--primary);
+  --surface-raised: color-mix(in oklab, var(--secondary) 6%, var(--primary));
+}
+
+/* Closing ground: one soft accent light behind the contact heading. Static. */
+.ground-halo {
+  position: relative;
+  isolation: isolate;
+}
+
+.ground-halo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    60% 55% at 18% 30%,
+    color-mix(in oklab, var(--tertiary) 9%, transparent) 0%,
+    color-mix(in oklab, var(--tertiary) 5%, transparent) 30%,
+    color-mix(in oklab, var(--tertiary) 2%, transparent) 55%,
+    transparent 80%
+  );
+}
+
+/*
+ * Hero ground: grid marks (plus signs at the crossings of a 64px grid)
+ * fading out from the centre, and one soft accent light behind the
+ * portrait. Static, decorative.
+ */
+.hero-ground {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* Plus marks drawn in --line-strong (#434240 on the page background). */
+  background:
+    radial-gradient(45% 55% at 78% 48%, color-mix(in oklab, var(--tertiary) 8%, transparent) 0%,
+      color-mix(in oklab, var(--tertiary) 3%, transparent) 45%, transparent 75%) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='%23434240'%3E%3Crect x='31' y='27' width='1' height='9'/%3E%3Crect x='27' y='31' width='9' height='1'/%3E%3C/g%3E%3C/svg%3E")
+      center / 64px 64px repeat;
+  -webkit-mask-image: radial-gradient(75% 70% at 50% 45%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(75% 70% at 50% 45%, #000 30%, transparent 100%);
+}
+
+/*
+ * Section headings in a <Reveal> below the fold: the label's hairline draws
+ * across, then the title rises from a mask. Marks where each section begins;
+ * nothing is hidden without JavaScript or under reduced motion (Reveal only
+ * sets data-reveal="pending" after hydration, never under reduced motion).
+ */
+.heading-rule {
+  transform-origin: left;
+}
+
+[data-reveal="pending"] .heading-rule {
+  transform: scaleX(0);
+}
+
+[data-reveal="pending"] .heading-title {
+  clip-path: inset(0 0 100% 0);
+  translate: 0 0.4em;
+}
+
+[data-reveal="visible"] .heading-rule {
+  transition: transform 900ms var(--ease-out-quart) 120ms;
+}
+
+[data-reveal="visible"] .heading-title {
+  transition:
+    clip-path 800ms var(--ease-out-quart),
+    translate 800ms var(--ease-out-quart);
+}
+
+/* Closing type moment in the footer */
+.footer-wordmark {
+  font-size: clamp(2.5rem, 1rem + 7.2vw, 8.5rem);
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  color: color-mix(in oklab, var(--secondary) 14%, var(--primary));
+}
+
+/* Skills ticker: a hovered mark takes its brand color (else the accent). */
+.skill-logo {
+  transition: background-color var(--duration-fast) var(--ease-out-quart);
+}
+
+.skill-tile:hover .skill-logo {
+  background-color: var(--brand, var(--tertiary));
+}
+
 @media (prefers-reduced-motion: reduce) {
   .char-reveal-char,
   .scroll-indicator-marker,
@@ -860,9 +1005,17 @@ body:has(#site-intro[data-state="playing"]) :is(.char-reveal-char, .scroll-indic
     animation-delay: 0s !important;
   }
 
-  .expand-panel,
-  .expand-panel[data-open="true"] {
+  .expand-panel > * > *,
+  .expand-panel[data-open="true"] > * > * {
+    translate: none;
     transition: none;
+  }
+
+  .heading-rule,
+  .heading-title {
+    clip-path: none !important;
+    transform: none !important;
+    translate: none !important;
   }
 
   .magnetic {

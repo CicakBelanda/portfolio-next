@@ -11,10 +11,10 @@ export const primaryNavigation = [
   { id: "contact", label: "Contact", enabled: true },
 ];
 
-// Section links (PRD Section 4.1): sections that are not in the primary
-// navigation are reached through links inside a related primary section.
-// `parentId` is the primary section that shows the links; the navbar keeps
-// that item active while these sections are in view.
+// Sections that are not in the primary navigation (PRD Section 4.1). They
+// are reached by scrolling; `parentId` is the primary item the navbar keeps
+// active while these sections are in view. No in-page link component shows
+// them (the "Also see" links were removed).
 export const sectionLinks = [
   { id: "education", label: "Education", parentId: "experience", enabled: true },
   { id: "publications", label: "Publications", parentId: "experience", enabled: true },

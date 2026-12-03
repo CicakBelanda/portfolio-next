@@ -9,6 +9,9 @@
  * @property {string|null} icon      Path to an authentic logo in
  *                                   public/logos/, or null for the text
  *                                   fallback.
+ * @property {string|null} brandColor The mark's official color (Simple Icons),
+ *                                   shown on hover; null when it falls under
+ *                                   3:1 contrast on the page background.
  * @property {"resume"|"repository"} source  Where the skill is verified.
  * @property {boolean} isPlaceholder true when not yet confirmed by the owner.
  *
@@ -31,11 +34,27 @@
  * XGBoost, and marks withdrawn at their owners' request (Java, AWS) use the
  * text fallback. Never substitute an unrelated symbol.
  */
+// Official brand colors with at least 3:1 contrast on #0E0E10. Next.js,
+// NumPy, pandas, and YOLO marks are too dark on this ground and keep the
+// foreground color.
+const BRAND_COLORS = {
+  python: "#3776AB",
+  pytorch: "#EE4C2C",
+  tensorflow: "#FF6F00",
+  scikitlearn: "#F7931E",
+  swift: "#F05138",
+  git: "#F03C2E",
+  c: "#A8B9CC",
+  react: "#61DAFB",
+  tailwindcss: "#06B6D4",
+};
+
 const skill = (id, name, abbreviation, icon = null, source = "resume", isPlaceholder = false) => ({
   id,
   name,
   abbreviation,
   icon: icon ? `/logos/${icon}.svg` : null,
+  brandColor: (icon && BRAND_COLORS[icon]) || null,
   source,
   isPlaceholder,
 });

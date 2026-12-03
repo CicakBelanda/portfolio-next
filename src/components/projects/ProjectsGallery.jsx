@@ -93,7 +93,7 @@ export default function ProjectsGallery({ projects, categories }) {
               className={hasFiltered ? "card-enter" : undefined}
               style={{ "--card-index": index }}
             >
-              <ProjectCard project={project} />
+              <ProjectCard project={project} number={index + 1} />
             </li>
           ))}
         </ul>

@@ -1,7 +1,6 @@
 import { Fragment } from "react";
 import Reveal from "@/components/animations/Reveal";
 import SkillTile from "@/components/skills/SkillTile";
-import TickerPauseButton from "@/components/skills/TickerPauseButton";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { getSkillTickerRows, getSkills } from "@/services/skills";
@@ -20,8 +19,8 @@ const ROW_SPEED = [1, 1.06, 0.82];
  * `.ticker-*` in globals.css).
  *
  * Each track holds two identical halves and moves by exactly half its width,
- * so the loop is seamless. Edges fade with a mask. Movement pauses on hover,
- * on keyboard focus, and with the pause button.
+ * so the loop is seamless. Edges fade with a mask. Movement pauses while the
+ * pointer rests on the ticker, and a hovered logo takes its brand color.
  *
  * Accessibility: the moving rows (with their duplicated items) are hidden
  * from assistive technology; a visually hidden list names every technology
@@ -33,7 +32,7 @@ export default function Skills() {
   const skills = getSkills();
 
   return (
-    <section id="skills" aria-labelledby="skills-title" className="border-t border-line py-16 md:py-20">
+    <section id="skills" aria-labelledby="skills-title" className="ground-alt py-16 md:py-24">
       <Container className="flex flex-col gap-8">
         <Reveal index={0}>
           <SectionHeading id="skills-title" index="03" label="Skills" title="Tools & skills" />
@@ -72,10 +71,6 @@ export default function Skills() {
                 </div>
               </div>
             ))}
-
-            <div className="flex justify-end">
-              <TickerPauseButton />
-            </div>
           </div>
         </Reveal>
       </Container>

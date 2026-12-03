@@ -18,6 +18,9 @@ export default function PortfolioLayout({ children }) {
   return (
     <>
       <SiteIntro name={name} title={title} />
+      <div aria-hidden="true" className="site-rails">
+        <div />
+      </div>
       <SkipLink />
       <ScrollProgress />
       <Navbar items={navigation} siteName={name} />

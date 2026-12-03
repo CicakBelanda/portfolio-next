@@ -16,7 +16,7 @@ export default function Contact() {
   const socialLinks = getSocialLinks();
 
   return (
-    <Section id="contact" labelledBy="contact-title" className="border-t border-line">
+    <Section id="contact" labelledBy="contact-title" className="ground-halo">
       <Container className="grid gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="flex flex-col gap-8 lg:col-span-5">
           <Reveal index={0}>

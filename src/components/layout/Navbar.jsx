@@ -11,11 +11,12 @@ const LINK_BASE =
   "transition-[color] duration-(--duration-fast) ease-out-quart hover:text-secondary " +
   "aria-[current=location]:text-secondary";
 
-// Active-section indicator: a thin Tertiary line under the current item.
+// Underline that draws from the left: a faint line on hover, a Tertiary
+// line under the current section (transform only).
 const INDICATOR =
-  "after:absolute after:bottom-2 after:h-px after:bg-tertiary after:opacity-0 " +
-  "after:transition-opacity after:duration-(--duration-base) " +
-  "aria-[current=location]:after:opacity-100";
+  "after:absolute after:bottom-2 after:h-px after:origin-left after:scale-x-0 after:bg-line-strong " +
+  "after:transition-transform after:duration-(--duration-base) after:ease-out-quart " +
+  "hover:after:scale-x-100 aria-[current=location]:after:scale-x-100 aria-[current=location]:after:bg-tertiary";
 
 /**
  * Floating technical navbar (PRD Sections 4.1 and 5.7).

@@ -6,7 +6,7 @@ function orderedSkills() {
   return [...skillGroups]
     .sort((a, b) => a.order - b.order)
     .flatMap((group) => group.skills)
-    .map(({ id, name, abbreviation, icon }) => ({ id, name, abbreviation, icon }));
+    .map(({ id, name, abbreviation, icon, brandColor }) => ({ id, name, abbreviation, icon, brandColor }));
 }
 
 /** Every technology once, in group order (for the accessible list). */

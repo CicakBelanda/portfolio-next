@@ -166,23 +166,33 @@ export const projects = [
     },
   },
   {
-    // Unfinished in the source: Rails describes it as "currently in
-    // development" with problem/solution/details still to be finalized.
-    // Published at the owner's request; stays labelled as a placeholder
-    // until real details exist. The filler text is not copied.
+    // Content provided by the owner (2026-12-03).
     id: "flippa77",
     slug: "flippa77",
-    title: "Flippa77",
-    summary: "iOS application currently in development.",
+    title: "FLIPPA77",
+    summary:
+      "A native iOS matching card game built with SwiftUI, featuring interactive gameplay, animations, and a polished mobile experience.",
     categoryIds: ["ios"],
-    technologies: ["SwiftUI", "Swift"],
+    technologies: ["Swift", "SwiftUI", "Xcode", "iOS", "Game Logic", "Animation"],
     thumbnail: null,
     status: "published",
     order: 5,
-    year: "2026",
-    isPlaceholder: true,
+    year: "2025",
+    isPlaceholder: false,
     details: {
+      overview:
+        "FLIPPA77 is a native iOS matching card game designed around a simple but engaging memory-based gameplay loop. The application was built with SwiftUI, focusing on responsive interactions, smooth animations, and a clean interface that delivers a cohesive gaming experience on iOS.",
+      problem:
+        "A simple matching-card concept needed to be transformed into an engaging mobile experience while maintaining intuitive interactions and a polished visual interface.",
+      solution:
+        "Designed and developed a native iOS implementation using SwiftUI, combining game-state management with interactive card mechanics and animations to create a responsive and enjoyable gameplay experience.",
       role: "iOS Developer",
+      contributions: [
+        "Delivered a functional native iOS game with interactive card matching mechanics and animated gameplay interactions.",
+      ],
+      implementation: [
+        "Developed the application natively using Swift and SwiftUI. Implemented the core matching-game logic, card state management, user interactions, and animated transitions while structuring the application to provide a responsive and maintainable iOS experience.",
+      ],
       links: { github: "https://github.com/CicakBelanda/Flippa77" },
     },
   },

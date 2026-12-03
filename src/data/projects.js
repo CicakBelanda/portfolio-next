@@ -43,19 +43,42 @@
  *
  * Sources:
  * - Rails portfolio (Personal-Website-Rails, db/seeds.rb at HEAD): source of
- *   truth for every project except Vacato. Titles, descriptions, roles,
+ *   truth for every project except Poto. Titles, descriptions, roles,
  *   problem/solution, technical details, technologies, years, and GitHub
  *   links are carried over without new facts. Rails stored project images
  *   in Active Storage on the deployed server, not in the repository, so no
  *   thumbnails or screenshots could be migrated.
  * - Owner's resume (Apple Developer Academy @BINUS experience): context,
  *   contributions, and model figures for HoMoold and Petik.in, kept from the
- *   previous entries, and the Vacato entry.
+ *   previous entries, and the Poto entry (formerly Vacato).
  * Years: the Rails years for HoMoold (2024), K-SINI and Petik.in (2025)
  * conflict with the resume, which places this work at the Academy (from
  * 2026-03). They are kept as recorded and are not rendered until confirmed.
  */
 export const projects = [
+  {
+    // Not in the Rails project; from the owner's resume (formerly "Vacato",
+    // renamed Poto by the owner).
+    id: "poto",
+    slug: "poto",
+    title: "Poto",
+    summary:
+      "A personalized camera application. A computer vision pipeline integrating three models analyzes visual scenes and recommends optimal photography settings.",
+    categoryIds: ["ai-ml", "ios"],
+    technologies: ["FastViT", "Depth Anything V2", "DETR ResNet-50", "Computer Vision"],
+    thumbnail: null,
+    status: "published",
+    order: 1,
+    isPlaceholder: true,
+    details: {
+      context: "Apple Developer Academy @BINUS",
+      role: "Architected the computer vision pipeline.",
+      implementation: [
+        "The computer vision pipeline integrates three models: FastViT, Depth Anything V2, and DETR ResNet-50 Segmentation. Together they analyze visual scenes so the app can recommend optimal photography settings.",
+      ],
+    },
+  },
+
   {
     id: "homoold",
     slug: "homoold",
@@ -66,7 +89,7 @@ export const projects = [
     technologies: ["Swift", "SwiftUI", "Core ML", "Random Forest", "YOLO", "LiDAR"],
     thumbnail: null,
     status: "published",
-    order: 1,
+    order: 2,
     year: "2024",
     isPlaceholder: false,
     details: {
@@ -99,7 +122,7 @@ export const projects = [
     technologies: ["SwiftUI", "MapKit", "CoreLocation", "CoreHaptics"],
     thumbnail: null,
     status: "published",
-    order: 2,
+    order: 3,
     year: "2025",
     isPlaceholder: false,
     details: {
@@ -124,7 +147,7 @@ export const projects = [
     technologies: ["SwiftUI", "Computer Vision", "On-device ML", "Hand-Pose Classification"],
     thumbnail: null,
     status: "published",
-    order: 3,
+    order: 4,
     year: "2025",
     isPlaceholder: false,
     details: {
@@ -145,7 +168,8 @@ export const projects = [
   {
     // Unfinished in the source: Rails describes it as "currently in
     // development" with problem/solution/details still to be finalized.
-    // Kept as a draft so it is never public; the filler text is not copied.
+    // Published at the owner's request; stays labelled as a placeholder
+    // until real details exist. The filler text is not copied.
     id: "flippa77",
     slug: "flippa77",
     title: "Flippa77",
@@ -153,8 +177,8 @@ export const projects = [
     categoryIds: ["ios"],
     technologies: ["SwiftUI", "Swift"],
     thumbnail: null,
-    status: "draft",
-    order: 4,
+    status: "published",
+    order: 5,
     year: "2026",
     isPlaceholder: true,
     details: {
@@ -170,9 +194,12 @@ export const projects = [
       "A Java-based arcade game project that combines object-oriented programming with AI-driven gameplay mechanics.",
     categoryIds: ["software-dev"],
     technologies: ["Java", "LibGDX", "MySQL", "Gradle"],
-    thumbnail: null,
+    thumbnail: {
+      src: "/images/projects/pacman-reimagined/thumbnail.png",
+      alt: "Pacman Reimagined start menu with Play, Highscore, and Exit buttons on a retro grid background",
+    },
     status: "published",
-    order: 5,
+    order: 6,
     year: "2024",
     isPlaceholder: false,
     details: {
@@ -190,6 +217,33 @@ export const projects = [
     },
   },
   {
+    id: "suma-ai",
+    slug: "suma-ai",
+    title: "SUMA AI",
+    summary:
+      "An end-to-end AI summarization system that transforms long-form news articles and video content into concise, structured summaries.",
+    categoryIds: ["ai-ml", "software-dev"],
+    technologies: ["Python", "PyTorch", "BART", "Transformers", "OpenAI Whisper"],
+    thumbnail: null,
+    status: "published",
+    order: 7,
+    year: "2025",
+    isPlaceholder: false,
+    details: {
+      overview:
+        "SUMA AI is an AI-powered content summarization system designed to process both text-based news articles and video content. The system integrates OpenAI Whisper for automatic speech-to-text transcription and a fine-tuned BART transformer model for abstractive summarization. The complete NLP pipeline covers content preprocessing, transcription, model inference, and structured summary generation.",
+      problem:
+        "Long-form news articles and video content require significant time to consume and process. Video content also requires an additional transcription step before it can be analyzed or summarized automatically.",
+      solution:
+        "Developed an end-to-end AI summarization pipeline capable of handling both text and video inputs. OpenAI Whisper was used for automatic speech-to-text transcription, while a fine-tuned BART transformer generated concise, context-aware abstractive summaries. The components were integrated into a unified backend pipeline for automated content processing.",
+      role: "Machine Learning & Back-End Developer",
+      implementation: [
+        "Built an end-to-end NLP pipeline capable of processing multiple content formats. OpenAI Whisper was integrated to transcribe video audio into text, while a fine-tuned BART transformer model generated abstractive summaries from long-form content. The backend pipeline handles preprocessing, transcription, model inference, and structured summary generation.",
+      ],
+      links: { github: "https://github.com/CicakBelanda/SUMA-AI-Deep-Learning-Final-Project" },
+    },
+  },
+  {
     id: "diddysec",
     slug: "diddysec",
     title: "DiddySec",
@@ -197,9 +251,12 @@ export const projects = [
       "A real-time network monitoring system that analyzes network traffic to detect potential DDoS attacks using machine learning.",
     categoryIds: ["ai-ml", "software-dev"],
     technologies: ["Python", "scikit-learn", "XGBoost", "TShark", "Flask", "SvelteKit"],
-    thumbnail: null,
+    thumbnail: {
+      src: "/images/projects/diddysec/thumbnail.jpeg",
+      alt: "DiddySec dashboard showing a critical threat alert, network threat trends, traffic charts, and detection history",
+    },
     status: "published",
-    order: 6,
+    order: 8,
     year: "2025",
     isPlaceholder: false,
     details: {
@@ -224,9 +281,12 @@ export const projects = [
       "A cloud-based immunization management platform designed to manage vaccination records and scheduling using AWS services.",
     categoryIds: ["data-science"],
     technologies: ["Amazon Web Services", "Cloud Computing"],
-    thumbnail: null,
+    thumbnail: {
+      src: "/images/projects/suntik-in/thumbnail.png",
+      alt: "Suntik.In cloud architecture diagram of AWS services connecting clients, operations, and security teams",
+    },
     status: "published",
-    order: 7,
+    order: 9,
     year: "2025",
     isPlaceholder: false,
     details: {
@@ -254,9 +314,12 @@ export const projects = [
       "A data analysis and visualization project exploring regional disparities and human development trends across Indonesia.",
     categoryIds: ["data-science"],
     technologies: ["R", "R Markdown", "Plotly"],
-    thumbnail: null,
+    thumbnail: {
+      src: "/images/projects/hdi-indonesia-2024/thumbnail.png",
+      alt: "Research poster titled Human Development Index (HDI) in Indonesia 2024 with key education, health, and income indicators",
+    },
     status: "published",
-    order: 8,
+    order: 10,
     year: "2025",
     isPlaceholder: false,
     details: {
@@ -281,9 +344,12 @@ export const projects = [
       "A data mining and visualization project analyzing customer responses to evaluate the effectiveness of a bank's marketing campaign.",
     categoryIds: ["data-science"],
     technologies: ["R", "R Markdown", "Plotly"],
-    thumbnail: null,
+    thumbnail: {
+      src: "/images/projects/bank-marketing-campaign/thumbnail.png",
+      alt: "Bar chart showing clients who subscribed spoke significantly longer on calls, 557.6 versus 223 seconds on average",
+    },
     status: "published",
-    order: 9,
+    order: 11,
     year: "2025",
     isPlaceholder: false,
     details: {
@@ -308,9 +374,12 @@ export const projects = [
       "A machine learning application that predicts personality types from behavioral traits using Support Vector Machine classification.",
     categoryIds: ["ai-ml", "software-dev"],
     technologies: ["Python", "scikit-learn", "SVM", "Streamlit", "Pandas"],
-    thumbnail: null,
+    thumbnail: {
+      src: "/images/projects/neurolens/thumbnail.png",
+      alt: "NeuroLens welcome screen, a smart personality and behavioral analysis tool",
+    },
     status: "published",
-    order: 10,
+    order: 12,
     year: "2025",
     isPlaceholder: false,
     details: {
@@ -329,54 +398,4 @@ export const projects = [
           "https://github.com/CicakBelanda/NeuroLens-Behavioral-Trait-Based-Personality-Detection",
       },
     },
-  },
-  {
-    id: "suma-ai",
-    slug: "suma-ai",
-    title: "SUMA AI",
-    summary:
-      "An end-to-end AI summarization system that transforms long-form news articles and video content into concise, structured summaries.",
-    categoryIds: ["ai-ml", "software-dev"],
-    technologies: ["Python", "PyTorch", "BART", "Transformers", "OpenAI Whisper"],
-    thumbnail: null,
-    status: "published",
-    order: 11,
-    year: "2025",
-    isPlaceholder: false,
-    details: {
-      overview:
-        "SUMA AI is an AI-powered content summarization system designed to process both text-based news articles and video content. The system integrates OpenAI Whisper for automatic speech-to-text transcription and a fine-tuned BART transformer model for abstractive summarization. The complete NLP pipeline covers content preprocessing, transcription, model inference, and structured summary generation.",
-      problem:
-        "Long-form news articles and video content require significant time to consume and process. Video content also requires an additional transcription step before it can be analyzed or summarized automatically.",
-      solution:
-        "Developed an end-to-end AI summarization pipeline capable of handling both text and video inputs. OpenAI Whisper was used for automatic speech-to-text transcription, while a fine-tuned BART transformer generated concise, context-aware abstractive summaries. The components were integrated into a unified backend pipeline for automated content processing.",
-      role: "Machine Learning & Back-End Developer",
-      implementation: [
-        "Built an end-to-end NLP pipeline capable of processing multiple content formats. OpenAI Whisper was integrated to transcribe video audio into text, while a fine-tuned BART transformer model generated abstractive summaries from long-form content. The backend pipeline handles preprocessing, transcription, model inference, and structured summary generation.",
-      ],
-      links: { github: "https://github.com/CicakBelanda/SUMA-AI-Deep-Learning-Final-Project" },
-    },
-  },
-  {
-    // Not in the Rails project; from the owner's resume. Unchanged except its
-    // order, moved after the migrated projects.
-    id: "vacato",
-    slug: "vacato",
-    title: "Vacato",
-    summary:
-      "A personalized camera application. A computer vision pipeline integrating three models analyzes visual scenes and recommends optimal photography settings.",
-    categoryIds: ["ai-ml", "ios"],
-    technologies: ["FastViT", "Depth Anything V2", "DETR ResNet-50", "Computer Vision"],
-    thumbnail: null,
-    status: "published",
-    order: 12,
-    isPlaceholder: true,
-    details: {
-      context: "Apple Developer Academy @BINUS",
-      role: "Architected the computer vision pipeline.",
-      implementation: [
-        "The computer vision pipeline integrates three models: FastViT, Depth Anything V2, and DETR ResNet-50 Segmentation. Together they analyze visual scenes so the app can recommend optimal photography settings.",
-      ],
-    },
-  },
-];
+  },];

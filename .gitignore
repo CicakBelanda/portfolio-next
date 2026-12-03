@@ -15,6 +15,7 @@
 docs
 CLAUDE.md
 AGENTS.md
+.playwright
 
 # testing
 /coverage

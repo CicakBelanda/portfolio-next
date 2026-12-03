@@ -14,7 +14,9 @@ const HEADING_SIZES = {
  * - Inside a <Reveal> below the fold, the hairline draws across and the
  *   title rises from a mask (`.heading-rule`, `.heading-title` in
  *   globals.css): the section's start is marked once, as it arrives.
- * - `as` sets the heading level ("h2" by default) and its matching size.
+ * - `as` sets the heading level ("h2" by default) and its matching size;
+ *   `size="statement"` sets an h2 at the h1 size for a one-line statement
+ *   (the About introduction) with a wider measure.
  * - `id` goes on the heading so the section can reference it with
  *   aria-labelledby.
  */
@@ -26,8 +28,10 @@ export default function SectionHeading({
   title,
   description,
   align = "start",
+  size,
   className,
 }) {
+  const isStatement = size === "statement";
   const centered = align === "center";
 
   return (
@@ -41,8 +45,11 @@ export default function SectionHeading({
           <span aria-hidden="true" className="heading-rule h-px flex-1 bg-line" />
         </div>
       )}
-      <div className={cn("flex max-w-3xl flex-col gap-4", centered && "items-center")}>
-        <Heading id={id} className={cn("heading-title", HEADING_SIZES[Heading] ?? "text-h2")}>
+      <div className={cn("flex flex-col gap-4", isStatement ? "max-w-5xl" : "max-w-3xl", centered && "items-center")}>
+        <Heading
+          id={id}
+          className={cn("heading-title", isStatement ? "text-h1" : (HEADING_SIZES[Heading] ?? "text-h2"))}
+        >
           {title}
         </Heading>
         {description && <p className="max-w-reading text-lead text-muted">{description}</p>}

@@ -37,5 +37,11 @@ export function getSectionLinks(parentId) {
 export function getSocialLinks() {
   return socialLinks
     .filter((link) => link.href && !link.isPlaceholder)
-    .map(({ id, label, href }) => ({ id, label, href }));
+    .map(({ id, label, href, icon, isExternal }) => ({
+      id,
+      label,
+      href,
+      icon: icon ?? null,
+      isExternal: Boolean(isExternal),
+    }));
 }

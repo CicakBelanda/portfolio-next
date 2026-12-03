@@ -92,6 +92,12 @@ export default function ProjectDetail({ project, relatedProjects }) {
               </DetailSection>
             )}
 
+            {details.solution && (
+              <DetailSection id="solution" title="Solution">
+                <p>{details.solution}</p>
+              </DetailSection>
+            )}
+
             {(details.role || details.contributions.length > 0) && (
               <DetailSection id="role" title="Role and contributions">
                 {details.role && <p>{details.role}</p>}

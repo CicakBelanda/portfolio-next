@@ -1,85 +1,40 @@
 import Reveal from "@/components/animations/Reveal";
-import Card from "@/components/ui/Card";
 import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
-import Tag from "@/components/ui/Tag";
 import { getAboutContent } from "@/services/about";
 
 /**
- * About (PRD Section 4.3): introduction, background, technical interests,
- * and career goals. Narrative on the left; profile facts and interests on
- * the right; stacked on small screens.
+ * About (PRD Section 4.3): a short editorial introduction. One statement set
+ * large, two short paragraphs, and a single line of focus areas. Nothing that
+ * other sections already show (education, work history, projects,
+ * publications, skills) is repeated here.
  */
 export default function About() {
-  const {
-    label,
-    title,
-    introduction,
-    background,
-    careerGoals,
-    technicalInterests,
-    profileFacts,
-  } = getAboutContent();
+  const { label, title, paragraphs, focusAreas } = getAboutContent();
 
   return (
     <Section id="about" labelledBy="about-title">
-      <Container className="grid gap-12 lg:grid-cols-12 lg:gap-10">
-        <div className="flex flex-col gap-8 lg:col-span-7">
-          <Reveal index={0}>
-            <SectionHeading id="about-title" index="01" label={label} title={title} />
-          </Reveal>
+      <Container className="flex flex-col gap-10 md:gap-14">
+        <Reveal index={0}>
+          <SectionHeading id="about-title" index="01" label={label} title={title} size="statement" />
+        </Reveal>
 
-          <Reveal as="p" index={1} className="max-w-reading text-lead text-secondary">
-            {introduction}
-          </Reveal>
-
-          <Reveal index={2} className="flex max-w-reading flex-col gap-4">
-            <h3 className="font-mono text-label uppercase text-muted">Background</h3>
-            {background.map((paragraph) => (
-              <p key={paragraph} className="text-muted">
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+          <Reveal index={1} className="flex flex-col gap-5 lg:col-span-7 lg:col-start-6">
+            {paragraphs.map((paragraph) => (
+              <p key={paragraph} className="text-lead text-muted first:text-secondary">
                 {paragraph}
               </p>
             ))}
           </Reveal>
 
-          <Reveal index={3} className="flex max-w-reading flex-col gap-4">
-            <h3 className="font-mono text-label uppercase text-muted">Career goals</h3>
-            <p className="text-muted">{careerGoals}</p>
-          </Reveal>
-        </div>
-
-        <div className="flex flex-col gap-6 lg:col-span-5 lg:pt-2">
-          <Reveal index={1}>
-            <Card as="section" aria-labelledby="about-facts-title" className="flex flex-col gap-5">
-              <h3 id="about-facts-title" className="font-mono text-label uppercase text-muted">
-                Profile
-              </h3>
-              <dl className="flex flex-col divide-y divide-line">
-                {profileFacts.map((fact) => (
-                  <div
-                    key={fact.label}
-                    className="grid gap-1 py-3 first:pt-0 last:pb-0 sm:grid-cols-[7rem_1fr] sm:gap-4"
-                  >
-                    <dt className="font-mono text-label uppercase text-tertiary">{fact.label}</dt>
-                    <dd className="text-sm text-secondary">{fact.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </Card>
-          </Reveal>
-
-          <Reveal index={2}>
-            <Card as="section" aria-labelledby="about-interests-title" className="flex flex-col gap-5">
-              <h3 id="about-interests-title" className="font-mono text-label uppercase text-muted">
-                Technical interests
-              </h3>
-              <ul className="flex flex-wrap gap-2">
-                {technicalInterests.map((interest) => (
-                  <Tag key={interest}>{interest}</Tag>
-                ))}
-              </ul>
-            </Card>
+          <Reveal
+            as="p"
+            index={2}
+            className="font-mono text-label uppercase text-tertiary lg:col-span-4 lg:col-start-1 lg:row-start-1 lg:pt-2"
+          >
+            {focusAreas.join(" / ")}
           </Reveal>
         </div>
       </Container>

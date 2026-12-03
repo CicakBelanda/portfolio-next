@@ -4,11 +4,7 @@ import TextScramble from "@/components/animations/TextScramble";
 import HeroPortrait from "@/components/sections/HeroPortrait";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
-import { getAboutContent } from "@/services/about";
 import { getHeroContent } from "@/services/hero";
-
-// Profile facts (from the About data) shown in the hero's fact strip.
-const HERO_FACTS = ["Based in", "Currently", "Research"];
 
 /**
  * Hero (PRD Section 4.2): split layout with identity on the left and the
@@ -16,13 +12,10 @@ const HERO_FACTS = ["Based in", "Currently", "Research"];
  * All text is server-rendered and readable before any animation runs.
  *
  * Composition: a static technical ground (grid marks and one soft accent
- * glow behind the portrait), an offset frame giving the portrait depth, and
- * a strip of three verified facts so the first screen says who, what, and
- * where at a glance.
+ * glow behind the portrait) and an offset frame giving the portrait depth.
  */
 export default function Hero() {
   const { name, title, tagline, portrait, cvHref } = getHeroContent();
-  const facts = getAboutContent().profileFacts.filter((fact) => HERO_FACTS.includes(fact.label));
 
   return (
     <section
@@ -68,16 +61,6 @@ export default function Hero() {
             )}
           </div>
 
-          {facts.length > 0 && (
-            <dl className="mt-4 grid gap-4 border-t border-line pt-6 sm:grid-cols-3 sm:gap-6">
-              {facts.map((fact) => (
-                <div key={fact.label} className="flex min-w-0 flex-col gap-1.5">
-                  <dt className="font-mono text-label uppercase text-tertiary">{fact.label}</dt>
-                  <dd className="text-sm text-secondary">{fact.value}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
         </div>
 
         <div className="relative mx-auto w-full max-w-xs sm:max-w-sm lg:col-span-5 lg:max-w-none">

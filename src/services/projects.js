@@ -95,6 +95,7 @@ export function getProjectBySlug(slug) {
     overview: raw.overview ?? null,
     problem: raw.problem ?? null,
     objectives: raw.objectives ?? [],
+    solution: raw.solution ?? null,
     role: raw.role ?? null,
     contributions: raw.contributions ?? [],
     implementation: raw.implementation ?? [],

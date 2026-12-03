@@ -931,14 +931,6 @@ body:has(#site-intro[data-state="playing"]) :is(.char-reveal-char, .scroll-indic
     translate 800ms var(--ease-out-quart);
 }
 
-/* Closing type moment in the footer */
-.footer-wordmark {
-  font-size: clamp(2.5rem, 1rem + 7.2vw, 8.5rem);
-  line-height: 0.85;
-  letter-spacing: -0.05em;
-  color: color-mix(in oklab, var(--secondary) 14%, var(--primary));
-}
-
 /* Skills ticker: a hovered mark takes its brand color (else the accent). */
 .skill-logo {
   transition: background-color var(--duration-fast) var(--ease-out-quart);
@@ -946,6 +938,12 @@ body:has(#site-intro[data-state="playing"]) :is(.char-reveal-char, .scroll-indic
 
 .skill-tile:hover .skill-logo {
   background-color: var(--brand, var(--tertiary));
+}
+
+/* Social logo buttons (components/ui/SocialIconLinks.jsx) */
+.social-link:hover .skill-logo,
+.social-link:focus-visible .skill-logo {
+  background-color: var(--tertiary);
 }
 
 @media (prefers-reduced-motion: reduce) {

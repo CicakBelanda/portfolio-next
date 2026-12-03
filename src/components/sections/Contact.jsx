@@ -4,6 +4,7 @@ import Card from "@/components/ui/Card";
 import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
+import SocialIconLinks from "@/components/ui/SocialIconLinks";
 import { getContactContent } from "@/services/contact";
 import { getSocialLinks } from "@/services/site";
 
@@ -32,24 +33,7 @@ export default function Contact() {
           {socialLinks.length > 0 && (
             <Reveal index={1} className="flex flex-col gap-3">
               <h3 className="font-mono text-label uppercase text-muted">Elsewhere</h3>
-              <ul className="flex flex-col divide-y divide-line border-y border-line">
-                {socialLinks.map((link) => (
-                  <li key={link.id}>
-                    <a
-                      href={link.href}
-                      className="group/social flex min-h-12 items-center justify-between gap-4 text-secondary transition-[color] duration-(--duration-fast) ease-out-quart hover:text-tertiary"
-                    >
-                      {link.label}
-                      <span
-                        aria-hidden="true"
-                        className="text-muted transition-[translate,color] duration-(--duration-fast) ease-out-quart group-hover/social:translate-x-1 group-hover/social:text-tertiary"
-                      >
-                        →
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              <SocialIconLinks links={socialLinks} label="Contact links" />
             </Reveal>
           )}
         </div>

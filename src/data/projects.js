@@ -234,7 +234,10 @@ export const projects = [
       "An end-to-end AI summarization system that transforms long-form news articles and video content into concise, structured summaries.",
     categoryIds: ["ai-ml", "software-dev"],
     technologies: ["Python", "PyTorch", "BART", "Transformers", "OpenAI Whisper"],
-    thumbnail: null,
+    thumbnail: {
+      src: "/images/projects/suma-ai/thumbnail.png",
+      alt: "SUMA AI home screen with News and Video modes, a news URL field, and a Summarize button",
+    },
     status: "published",
     order: 7,
     year: "2025",
